@@ -1,0 +1,7 @@
+build/
+tests/*.s
+tests/*.ll
+minic
+pidigits
+*.o
+__pycache__/

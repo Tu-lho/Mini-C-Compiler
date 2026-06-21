@@ -1,0 +1,184 @@
+=== Environment Check ===
+gcc:    gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+flex:   flex 2.6.4
+bison:  bison (GNU Bison) 3.8.2
+clang:  Ubuntu clang version 18.1.3 (1ubuntu1)
+llvm:   18.1.3
+nasm:   not found (optional)
+=========================
+mkdir -p build
+bison -d -o build/parser.tab.cpp --defines=build/parser.tab.h src/parser.y
+g++ -std=c++17 -Wall -Wextra -g -I/usr/lib/llvm-18/include -std=c++17   -fno-exceptions -funwind-tables -D_GNU_SOURCE -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -fexceptions -Isrc -Ibuild -c build/parser.tab.cpp -o build/parser.tab.o
+flex -o build/lexer.yy.cpp src/lexer.l
+g++ -std=c++17 -Wall -Wextra -g -I/usr/lib/llvm-18/include -std=c++17   -fno-exceptions -funwind-tables -D_GNU_SOURCE -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -fexceptions -Isrc -Ibuild -c build/lexer.yy.cpp -o build/lexer.yy.o
+g++ -std=c++17 -Wall -Wextra -g -I/usr/lib/llvm-18/include -std=c++17   -fno-exceptions -funwind-tables -D_GNU_SOURCE -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -fexceptions -Isrc -Ibuild -c src/ast.cpp -o build/ast.o
+g++ -std=c++17 -Wall -Wextra -g -I/usr/lib/llvm-18/include -std=c++17   -fno-exceptions -funwind-tables -D_GNU_SOURCE -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -fexceptions -Isrc -Ibuild -c src/codegen.cpp -o build/codegen.o
+In file included from /usr/lib/llvm-18/include/llvm/ADT/FloatingPointMode.h:20,
+                 from /usr/lib/llvm-18/include/llvm/ADT/APFloat.h:20,
+                 from /usr/lib/llvm-18/include/llvm/IR/Constants.h:23,
+                 from /usr/lib/llvm-18/include/llvm/IR/ConstantFolder.h:21,
+                 from /usr/lib/llvm-18/include/llvm/IR/IRBuilder.h:24,
+                 from src/codegen.h:11,
+                 from src/codegen.cpp:6:
+/usr/lib/llvm-18/include/llvm/Support/raw_ostream.h: In member function 'virtual void llvm::raw_ostream::reserveExtraSpace(uint64_t)':
+/usr/lib/llvm-18/include/llvm/Support/raw_ostream.h:147:43: warning: unused parameter 'ExtraSize' [-Wunused-parameter]
+  147 |   virtual void reserveExtraSpace(uint64_t ExtraSize) {}
+      |                                  ~~~~~~~~~^~~~~~~~~
+/usr/lib/llvm-18/include/llvm/IR/Constants.h: In member function 'llvm::Value* llvm::ConstantData::handleOperandChangeImpl(llvm::Value*, llvm::Value*)':
+/usr/lib/llvm-18/include/llvm/IR/Constants.h:54:41: warning: unused parameter 'From' [-Wunused-parameter]
+   54 |   Value *handleOperandChangeImpl(Value *From, Value *To) {
+      |                                  ~~~~~~~^~~~
+/usr/lib/llvm-18/include/llvm/IR/Constants.h:54:54: warning: unused parameter 'To' [-Wunused-parameter]
+   54 |   Value *handleOperandChangeImpl(Value *From, Value *To) {
+      |                                               ~~~~~~~^~
+/usr/lib/llvm-18/include/llvm/IR/ConstantFolder.h: In member function 'virtual llvm::Value* llvm::ConstantFolder::FoldBinOpFMF(llvm::Instruction::BinaryOps, llvm::Value*, llvm::Value*, llvm::FastMathFlags) const':
+/usr/lib/llvm-18/include/llvm/IR/ConstantFolder.h:87:37: warning: unused parameter 'FMF' [-Wunused-parameter]
+   87 |                       FastMathFlags FMF) const override {
+      |                       ~~~~~~~~~~~~~~^~~
+/usr/lib/llvm-18/include/llvm/IR/ConstantFolder.h: In member function 'virtual llvm::Value* llvm::ConstantFolder::FoldUnOpFMF(llvm::Instruction::UnaryOps, llvm::Value*, llvm::FastMathFlags) const':
+/usr/lib/llvm-18/include/llvm/IR/ConstantFolder.h:92:37: warning: unused parameter 'FMF' [-Wunused-parameter]
+   92 |                       FastMathFlags FMF) const override {
+      |                       ~~~~~~~~~~~~~~^~~
+In file included from /usr/lib/llvm-18/include/llvm/IR/IRBuilder.h:34:
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h: In member function 'llvm::BasicBlock* llvm::ReturnInst::getSuccessor(unsigned int) const':
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:3131:37: warning: unused parameter 'idx' [-Wunused-parameter]
+ 3131 |   BasicBlock *getSuccessor(unsigned idx) const {
+      |                            ~~~~~~~~~^~~
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h: In member function 'void llvm::ReturnInst::setSuccessor(unsigned int, llvm::BasicBlock*)':
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:3135:30: warning: unused parameter 'idx' [-Wunused-parameter]
+ 3135 |   void setSuccessor(unsigned idx, BasicBlock *B) {
+      |                     ~~~~~~~~~^~~
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:3135:47: warning: unused parameter 'B' [-Wunused-parameter]
+ 3135 |   void setSuccessor(unsigned idx, BasicBlock *B) {
+      |                                   ~~~~~~~~~~~~^
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h: In member function 'llvm::BasicBlock* llvm::ResumeInst::getSuccessor(unsigned int) const':
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:4308:37: warning: unused parameter 'idx' [-Wunused-parameter]
+ 4308 |   BasicBlock *getSuccessor(unsigned idx) const {
+      |                            ~~~~~~~~~^~~
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h: In member function 'void llvm::ResumeInst::setSuccessor(unsigned int, llvm::BasicBlock*)':
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:4312:30: warning: unused parameter 'idx' [-Wunused-parameter]
+ 4312 |   void setSuccessor(unsigned idx, BasicBlock *NewSucc) {
+      |                     ~~~~~~~~~^~~
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:4312:47: warning: unused parameter 'NewSucc' [-Wunused-parameter]
+ 4312 |   void setSuccessor(unsigned idx, BasicBlock *NewSucc) {
+      |                                   ~~~~~~~~~~~~^~~~~~~
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h: In member function 'llvm::BasicBlock* llvm::UnreachableInst::getSuccessor(unsigned int) const':
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:4813:37: warning: unused parameter 'idx' [-Wunused-parameter]
+ 4813 |   BasicBlock *getSuccessor(unsigned idx) const {
+      |                            ~~~~~~~~~^~~
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h: In member function 'void llvm::UnreachableInst::setSuccessor(unsigned int, llvm::BasicBlock*)':
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:4817:30: warning: unused parameter 'idx' [-Wunused-parameter]
+ 4817 |   void setSuccessor(unsigned idx, BasicBlock *B) {
+      |                     ~~~~~~~~~^~~
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:4817:47: warning: unused parameter 'B' [-Wunused-parameter]
+ 4817 |   void setSuccessor(unsigned idx, BasicBlock *B) {
+      |                                   ~~~~~~~~~~~~^
+/usr/lib/llvm-18/include/llvm/IR/IRBuilder.h: In member function 'llvm::CallBrInst* llvm::IRBuilderBase::CreateCallBr(llvm::FunctionCallee, llvm::BasicBlock*, llvm::ArrayRef<llvm::BasicBlock*>, llvm::ArrayRef<llvm::Value*>, llvm::ArrayRef<llvm::OperandBundleDefT<llvm::Value*> >, const llvm::Twine&)':
+/usr/lib/llvm-18/include/llvm/IR/IRBuilder.h:1220:55: warning: unused parameter 'OpBundles' [-Wunused-parameter]
+ 1220 |                            ArrayRef<OperandBundleDef> OpBundles,
+      |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+In file included from /usr/lib/llvm-18/include/llvm/Support/TimeProfiler.h:80,
+                 from /usr/lib/llvm-18/include/llvm/IR/PassManager.h:50,
+                 from /usr/lib/llvm-18/include/llvm/IR/Verifier.h:24,
+                 from src/codegen.h:17:
+/usr/lib/llvm-18/include/llvm/Support/Error.h: In member function 'void llvm::Error::setChecked(bool)':
+/usr/lib/llvm-18/include/llvm/Support/Error.h:302:24: warning: unused parameter 'V' [-Wunused-parameter]
+  302 |   void setChecked(bool V) {
+      |                   ~~~~~^
+src/codegen.cpp: In member function 'llvm::Value* CodeGen::genExpr(ASTNode*)':
+src/codegen.cpp:419:15: warning: unused variable 'n' [-Wunused-variable]
+  419 |     if (auto *n = dynamic_cast<ArgcNode*>(node))    return genArgc();
+      |               ^
+In file included from /usr/lib/llvm-18/include/llvm/IR/DataLayout.h:34,
+                 from /usr/lib/llvm-18/include/llvm/IR/IRBuilder.h:26:
+/usr/lib/llvm-18/include/llvm/Support/TrailingObjects.h: In instantiation of 'static size_t llvm::TrailingObjects<BaseTy, TrailingTys>::callNumTrailingObjects(const BaseTy*, llvm::trailing_objects_internal::TrailingObjectsBase::OverloadToken<BaseTy>) [with BaseTy = llvm::StructLayout; TrailingTys = {llvm::TypeSize}; size_t = long unsigned int]':
+/usr/lib/llvm-18/include/llvm/Support/TrailingObjects.h:164:55:   required from 'static NextTy* llvm::trailing_objects_internal::TrailingObjectsImpl<Align, BaseTy, TopTrailingObj, PrevTy, NextTy, MoreTys ...>::getTrailingObjectsImpl(BaseTy*, llvm::trailing_objects_internal::TrailingObjectsBase::OverloadToken<NextTy>) [with int Align = 8; BaseTy = llvm::StructLayout; TopTrailingObj = llvm::TrailingObjects<llvm::StructLayout, llvm::TypeSize>; PrevTy = llvm::StructLayout; NextTy = llvm::TypeSize; MoreTys = {}]'
+/usr/lib/llvm-18/include/llvm/Support/TrailingObjects.h:301:40:   required from 'T* llvm::TrailingObjects<BaseTy, TrailingTys>::getTrailingObjects() [with T = llvm::TypeSize; BaseTy = llvm::StructLayout; TrailingTys = {llvm::TypeSize}]'
+/usr/lib/llvm-18/include/llvm/IR/DataLayout.h:644:62:   required from here
+/usr/lib/llvm-18/include/llvm/Support/TrailingObjects.h:260:40: warning: unused parameter 'Obj' [-Wunused-parameter]
+  260 |   callNumTrailingObjects(const BaseTy *Obj,
+      |                          ~~~~~~~~~~~~~~^~~
+g++ -std=c++17 -Wall -Wextra -g -I/usr/lib/llvm-18/include -std=c++17   -fno-exceptions -funwind-tables -D_GNU_SOURCE -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -fexceptions -Isrc -Ibuild -c src/main.cpp -o build/main.o
+In file included from /usr/lib/llvm-18/include/llvm/ADT/FloatingPointMode.h:20,
+                 from /usr/lib/llvm-18/include/llvm/ADT/APFloat.h:20,
+                 from /usr/lib/llvm-18/include/llvm/IR/Constants.h:23,
+                 from /usr/lib/llvm-18/include/llvm/IR/ConstantFolder.h:21,
+                 from /usr/lib/llvm-18/include/llvm/IR/IRBuilder.h:24,
+                 from src/codegen.h:11,
+                 from src/main.cpp:17:
+/usr/lib/llvm-18/include/llvm/Support/raw_ostream.h: In member function 'virtual void llvm::raw_ostream::reserveExtraSpace(uint64_t)':
+/usr/lib/llvm-18/include/llvm/Support/raw_ostream.h:147:43: warning: unused parameter 'ExtraSize' [-Wunused-parameter]
+  147 |   virtual void reserveExtraSpace(uint64_t ExtraSize) {}
+      |                                  ~~~~~~~~~^~~~~~~~~
+/usr/lib/llvm-18/include/llvm/IR/Constants.h: In member function 'llvm::Value* llvm::ConstantData::handleOperandChangeImpl(llvm::Value*, llvm::Value*)':
+/usr/lib/llvm-18/include/llvm/IR/Constants.h:54:41: warning: unused parameter 'From' [-Wunused-parameter]
+   54 |   Value *handleOperandChangeImpl(Value *From, Value *To) {
+      |                                  ~~~~~~~^~~~
+/usr/lib/llvm-18/include/llvm/IR/Constants.h:54:54: warning: unused parameter 'To' [-Wunused-parameter]
+   54 |   Value *handleOperandChangeImpl(Value *From, Value *To) {
+      |                                               ~~~~~~~^~
+/usr/lib/llvm-18/include/llvm/IR/ConstantFolder.h: In member function 'virtual llvm::Value* llvm::ConstantFolder::FoldBinOpFMF(llvm::Instruction::BinaryOps, llvm::Value*, llvm::Value*, llvm::FastMathFlags) const':
+/usr/lib/llvm-18/include/llvm/IR/ConstantFolder.h:87:37: warning: unused parameter 'FMF' [-Wunused-parameter]
+   87 |                       FastMathFlags FMF) const override {
+      |                       ~~~~~~~~~~~~~~^~~
+/usr/lib/llvm-18/include/llvm/IR/ConstantFolder.h: In member function 'virtual llvm::Value* llvm::ConstantFolder::FoldUnOpFMF(llvm::Instruction::UnaryOps, llvm::Value*, llvm::FastMathFlags) const':
+/usr/lib/llvm-18/include/llvm/IR/ConstantFolder.h:92:37: warning: unused parameter 'FMF' [-Wunused-parameter]
+   92 |                       FastMathFlags FMF) const override {
+      |                       ~~~~~~~~~~~~~~^~~
+In file included from /usr/lib/llvm-18/include/llvm/IR/IRBuilder.h:34:
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h: In member function 'llvm::BasicBlock* llvm::ReturnInst::getSuccessor(unsigned int) const':
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:3131:37: warning: unused parameter 'idx' [-Wunused-parameter]
+ 3131 |   BasicBlock *getSuccessor(unsigned idx) const {
+      |                            ~~~~~~~~~^~~
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h: In member function 'void llvm::ReturnInst::setSuccessor(unsigned int, llvm::BasicBlock*)':
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:3135:30: warning: unused parameter 'idx' [-Wunused-parameter]
+ 3135 |   void setSuccessor(unsigned idx, BasicBlock *B) {
+      |                     ~~~~~~~~~^~~
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:3135:47: warning: unused parameter 'B' [-Wunused-parameter]
+ 3135 |   void setSuccessor(unsigned idx, BasicBlock *B) {
+      |                                   ~~~~~~~~~~~~^
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h: In member function 'llvm::BasicBlock* llvm::ResumeInst::getSuccessor(unsigned int) const':
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:4308:37: warning: unused parameter 'idx' [-Wunused-parameter]
+ 4308 |   BasicBlock *getSuccessor(unsigned idx) const {
+      |                            ~~~~~~~~~^~~
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h: In member function 'void llvm::ResumeInst::setSuccessor(unsigned int, llvm::BasicBlock*)':
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:4312:30: warning: unused parameter 'idx' [-Wunused-parameter]
+ 4312 |   void setSuccessor(unsigned idx, BasicBlock *NewSucc) {
+      |                     ~~~~~~~~~^~~
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:4312:47: warning: unused parameter 'NewSucc' [-Wunused-parameter]
+ 4312 |   void setSuccessor(unsigned idx, BasicBlock *NewSucc) {
+      |                                   ~~~~~~~~~~~~^~~~~~~
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h: In member function 'llvm::BasicBlock* llvm::UnreachableInst::getSuccessor(unsigned int) const':
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:4813:37: warning: unused parameter 'idx' [-Wunused-parameter]
+ 4813 |   BasicBlock *getSuccessor(unsigned idx) const {
+      |                            ~~~~~~~~~^~~
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h: In member function 'void llvm::UnreachableInst::setSuccessor(unsigned int, llvm::BasicBlock*)':
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:4817:30: warning: unused parameter 'idx' [-Wunused-parameter]
+ 4817 |   void setSuccessor(unsigned idx, BasicBlock *B) {
+      |                     ~~~~~~~~~^~~
+/usr/lib/llvm-18/include/llvm/IR/Instructions.h:4817:47: warning: unused parameter 'B' [-Wunused-parameter]
+ 4817 |   void setSuccessor(unsigned idx, BasicBlock *B) {
+      |                                   ~~~~~~~~~~~~^
+/usr/lib/llvm-18/include/llvm/IR/IRBuilder.h: In member function 'llvm::CallBrInst* llvm::IRBuilderBase::CreateCallBr(llvm::FunctionCallee, llvm::BasicBlock*, llvm::ArrayRef<llvm::BasicBlock*>, llvm::ArrayRef<llvm::Value*>, llvm::ArrayRef<llvm::OperandBundleDefT<llvm::Value*> >, const llvm::Twine&)':
+/usr/lib/llvm-18/include/llvm/IR/IRBuilder.h:1220:55: warning: unused parameter 'OpBundles' [-Wunused-parameter]
+ 1220 |                            ArrayRef<OperandBundleDef> OpBundles,
+      |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+In file included from /usr/lib/llvm-18/include/llvm/Support/TimeProfiler.h:80,
+                 from /usr/lib/llvm-18/include/llvm/IR/PassManager.h:50,
+                 from /usr/lib/llvm-18/include/llvm/IR/Verifier.h:24,
+                 from src/codegen.h:17:
+/usr/lib/llvm-18/include/llvm/Support/Error.h: In member function 'void llvm::Error::setChecked(bool)':
+/usr/lib/llvm-18/include/llvm/Support/Error.h:302:24: warning: unused parameter 'V' [-Wunused-parameter]
+  302 |   void setChecked(bool V) {
+      |                   ~~~~~^
+In file included from /usr/lib/llvm-18/include/llvm/IR/DataLayout.h:34,
+                 from /usr/lib/llvm-18/include/llvm/IR/IRBuilder.h:26:
+/usr/lib/llvm-18/include/llvm/Support/TrailingObjects.h: In instantiation of 'static size_t llvm::TrailingObjects<BaseTy, TrailingTys>::callNumTrailingObjects(const BaseTy*, llvm::trailing_objects_internal::TrailingObjectsBase::OverloadToken<BaseTy>) [with BaseTy = llvm::StructLayout; TrailingTys = {llvm::TypeSize}; size_t = long unsigned int]':
+/usr/lib/llvm-18/include/llvm/Support/TrailingObjects.h:164:55:   required from 'static NextTy* llvm::trailing_objects_internal::TrailingObjectsImpl<Align, BaseTy, TopTrailingObj, PrevTy, NextTy, MoreTys ...>::getTrailingObjectsImpl(BaseTy*, llvm::trailing_objects_internal::TrailingObjectsBase::OverloadToken<NextTy>) [with int Align = 8; BaseTy = llvm::StructLayout; TopTrailingObj = llvm::TrailingObjects<llvm::StructLayout, llvm::TypeSize>; PrevTy = llvm::StructLayout; NextTy = llvm::TypeSize; MoreTys = {}]'
+/usr/lib/llvm-18/include/llvm/Support/TrailingObjects.h:301:40:   required from 'T* llvm::TrailingObjects<BaseTy, TrailingTys>::getTrailingObjects() [with T = llvm::TypeSize; BaseTy = llvm::StructLayout; TrailingTys = {llvm::TypeSize}]'
+/usr/lib/llvm-18/include/llvm/IR/DataLayout.h:644:62:   required from here
+/usr/lib/llvm-18/include/llvm/Support/TrailingObjects.h:260:40: warning: unused parameter 'Obj' [-Wunused-parameter]
+  260 |   callNumTrailingObjects(const BaseTy *Obj,
+      |                          ~~~~~~~~~~~~~~^~~
+g++ build/parser.tab.o build/lexer.yy.o build/ast.o build/codegen.o build/main.o -L/usr/lib/llvm-18/lib  -lLLVM-18  -o minic
+Build successful: ./minic
