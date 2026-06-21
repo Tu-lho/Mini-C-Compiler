@@ -1,7 +1,23 @@
+# Pastas de build e objetos
 build/
-tests/*.s
-tests/*.ll
+*.o
+
+# Executáveis gerados
 minic
 pidigits
-*.o
+factor
+isprime
+fibonacci
+
+# Arquivos de saída de compilação 
+tests/*.ll
+tests/*.s
+tests/lexer_stats.txt
+tests/parser.output
+
+.vscode/
+.DS_Store
 __pycache__/
+
+*.log
+*.tmp
